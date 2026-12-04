@@ -1,0 +1,103 @@
+/* ===========================
+   Bottom Navigation (Mobile Only)
+   =========================== */
+
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    background-color: var(--color-bg-primary);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 1100;
+    padding: 0 4px env(safe-area-inset-bottom, 0px) 4px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .bottom-nav__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex: 1;
+    height: 100%;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bottom-nav__link:hover {
+    color: var(--color-text-primary);
+  }
+
+  .bottom-nav__link--active,
+  .bottom-nav__link--active:hover {
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+
+  .bottom-nav__label {
+    letter-spacing: -0.2px;
+  }
+
+  .bottom-nav__create-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bottom-nav__create-circle {
+    width: 38px;
+    height: 38px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+  }
+
+  .bottom-nav__create-btn:active .bottom-nav__create-circle {
+    transform: scale(0.92);
+    background-color: var(--color-bg-hover);
+  }
+
+  .bottom-nav__avatar {
+    width: 24px;
+    height: 24px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    border: 1.5px solid var(--color-border);
+  }
+
+  .bottom-nav__link--active .bottom-nav__avatar {
+    border-color: var(--color-text-primary);
+  }
+}

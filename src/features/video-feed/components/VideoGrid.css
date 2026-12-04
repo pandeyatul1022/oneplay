@@ -1,0 +1,49 @@
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: var(--space-xl) var(--space-md);
+}
+
+/* Large Desktop (>1440px) — 5 columns */
+@media (min-width: 1441px) {
+  .video-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-xl) var(--space-lg);
+  }
+}
+
+/* Desktop (>1200px to 1440px) — 4 columns */
+@media (min-width: 1200px) and (max-width: 1440px) {
+  .video-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablet landscape / small desktop (901-1199px) — 3 columns */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .video-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet portrait (601-900px) — 2 columns */
+@media (min-width: 601px) and (max-width: 900px) {
+  .video-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg) var(--space-md);
+  }
+}
+
+/* Mobile (≤600px) — 1 column */
+@media (max-width: 600px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+.video-grid__empty {
+  padding: var(--space-3xl) 0;
+  text-align: center;
+  color: var(--color-text-secondary);
+}

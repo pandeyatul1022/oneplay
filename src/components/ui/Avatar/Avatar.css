@@ -1,0 +1,26 @@
+.op-avatar {
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.op-avatar--sm {
+  width: 28px;
+  height: 28px;
+}
+
+.op-avatar--md {
+  width: 36px;
+  height: 36px;
+}
+
+.op-avatar--lg {
+  width: 48px;
+  height: 48px;
+}
+
+.op-avatar--xl {
+  width: 80px;
+  height: 80px;
+}

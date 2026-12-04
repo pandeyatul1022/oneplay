@@ -1,0 +1,306 @@
+/* ===========================
+   Sign In Modal Styles
+   =========================== */
+
+.signin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2500;
+  padding: var(--space-md);
+  animation: fadeIn var(--transition-fast) ease;
+}
+
+.signin-modal {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 420px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: fadeInUp var(--transition-normal) ease;
+  position: relative;
+}
+
+.signin-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.signin-modal__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.signin-modal__logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.signin-modal__close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.signin-modal__close-btn:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.signin-modal__body {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.signin-modal__intro {
+  text-align: center;
+}
+
+.signin-modal__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.signin-modal__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.signin-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.signin-modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.signin-modal__label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.signin-modal__input {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 11px var(--space-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  width: 100%;
+}
+
+.signin-modal__input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.signin-modal__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.signin-modal__submit-btn {
+  background: var(--color-gradient);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  box-shadow: 0 2px 10px rgba(255, 107, 0, 0.35);
+  transition: all var(--transition-fast);
+  margin-top: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.signin-modal__submit-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.signin-modal__submit-btn:active {
+  transform: translateY(0);
+}
+
+.signin-modal__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-xs) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.signin-modal__divider::before,
+.signin-modal__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.signin-modal__google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 11px var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.signin-modal__google-btn:hover {
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-border-hover);
+  color: var(--color-text-primary);
+}
+
+.signin-modal__footer {
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.signin-modal__link {
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signin-modal__link:hover {
+  text-decoration: underline;
+}
+
+/* ===========================
+   Error Banner
+   =========================== */
+.signin-modal__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 10px var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+  animation: fadeIn var(--transition-fast) ease;
+}
+
+.signin-modal__error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ===========================
+   Success State
+   =========================== */
+.signin-modal__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+  color: var(--color-success, #22c55e);
+  text-align: center;
+  animation: fadeInUp var(--transition-normal) ease;
+}
+
+.signin-modal__success h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.signin-modal__success p {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+/* ===========================
+   Spinner (loading)
+   =========================== */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.signin-modal__spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+/* ===========================
+   Disabled state
+   =========================== */
+.signin-modal__submit-btn:disabled,
+.signin-modal__google-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.signin-modal__input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===========================
+   Responsive: Mobile (≤480px)
+   =========================== */
+@media (max-width: 480px) {
+  .signin-modal {
+    max-width: 100%;
+    border-radius: var(--radius-lg);
+  }
+
+  .signin-modal__header {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .signin-modal__body {
+    padding: var(--space-lg) var(--space-md);
+    gap: var(--space-md);
+  }
+
+  .signin-modal__title {
+    font-size: var(--font-size-lg);
+  }
+}
+

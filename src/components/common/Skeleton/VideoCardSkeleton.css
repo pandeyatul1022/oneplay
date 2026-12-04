@@ -1,0 +1,127 @@
+/* Video Card Skeleton Layout */
+.video-card-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.video-card-skeleton__thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.video-card-skeleton__body {
+  display: flex;
+  gap: 12px;
+}
+
+.video-card-skeleton__avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+
+.video-card-skeleton__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-card-skeleton__content .mb-2 {
+  margin-bottom: 8px;
+}
+
+.video-card-skeleton__content .mb-1 {
+  margin-bottom: 5px;
+}
+
+/* Watch Page Skeleton Layout */
+.watch-skeleton {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+  max-width: 1750px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.watch-skeleton__main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.watch-skeleton__player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.watch-skeleton__title {
+  margin-top: 4px;
+}
+
+.watch-skeleton__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.watch-skeleton__channel {
+  display: flex;
+  align-items: center;
+}
+
+.watch-skeleton__channel-text {
+  margin-left: 12px;
+}
+
+.watch-skeleton__actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.watch-skeleton__desc {
+  width: 100%;
+}
+
+.watch-skeleton__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.watch-skeleton__sidebar-item {
+  display: flex;
+  gap: 12px;
+}
+
+.watch-skeleton__sidebar-thumb {
+  width: 168px;
+  height: 94px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.watch-skeleton__sidebar-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .watch-skeleton {
+    grid-template-columns: 1fr;
+  }
+}
+

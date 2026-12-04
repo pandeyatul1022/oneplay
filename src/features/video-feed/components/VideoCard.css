@@ -1,0 +1,304 @@
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+}
+
+.video-card__thumbnail-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-bg-tertiary);
+}
+
+.video-card__thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal), opacity 0.2s ease;
+}
+
+.video-card__thumbnail--hidden {
+  opacity: 0;
+}
+
+.video-card__preview-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  background-color: #000;
+  overflow: hidden;
+  animation: fadeIn 0.25s ease;
+}
+
+.video-card__preview-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-card__preview-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.video-card__preview-scrubber {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 5;
+}
+
+.video-card__preview-scrubber-bar {
+  height: 100%;
+  background: var(--color-primary, #ff0033);
+  transition: width 0.1s linear;
+}
+
+.video-card__header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  position: relative;
+}
+
+.video-card__more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  opacity: 0;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  margin-top: -2px;
+}
+
+.video-card:hover .video-card__more-btn,
+.video-card__more-btn--active {
+  opacity: 1;
+}
+
+.video-card__more-btn:hover {
+  background-color: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.video-card__menu-anchor {
+  position: relative;
+}
+
+.video-card__menu-dropdown {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  background-color: var(--color-bg-card, #202024);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  padding: 6px;
+  min-width: 210px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  backdrop-filter: blur(16px);
+  animation: fadeIn 0.15s ease;
+}
+
+.video-card__menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+  width: 100%;
+}
+
+.video-card__menu-item:hover {
+  background-color: var(--color-bg-hover, rgba(255, 255, 255, 0.08));
+  color: var(--color-text-primary);
+}
+
+.video-card__menu-item--muted {
+  color: var(--color-text-secondary);
+}
+
+.video-card__menu-divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: 4px 0;
+}
+
+.video-card:hover .video-card__thumbnail {
+  transform: scale(1.04);
+}
+
+.video-card__duration {
+  position: absolute;
+  bottom: var(--space-sm);
+  right: var(--space-sm);
+  background-color: rgba(0, 0, 0, 0.82);
+  color: #ffffff;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.5px;
+}
+
+/* YouTube-style Watch History Red Progress Bar */
+.video-card__progress-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  z-index: 5;
+}
+
+.video-card__progress-bar {
+  height: 100%;
+  background-color: #ff0000;
+  border-radius: 0 2px 2px 0;
+  transition: width 0.3s ease;
+}
+
+.video-card__info {
+  display: flex;
+  gap: var(--space-md);
+  padding: 0 2px;
+}
+
+.video-card__avatar {
+  width: 36px;
+  height: 36px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  flex-shrink: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.video-card__avatar:hover {
+  opacity: 0.85;
+}
+
+.video-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.video-card__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+  margin-bottom: 2px;
+}
+
+.video-card__channel-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.video-card__channel-name:hover {
+  color: var(--color-text-primary);
+}
+
+.video-card__verified {
+  color: var(--color-primary);
+}
+
+.video-card__details {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.video-card__dot {
+  font-size: 8px;
+}
+
+/* ===========================
+   Responsive: Mobile (≤600px)
+   =========================== */
+@media (max-width: 600px) {
+  .video-card {
+    gap: var(--space-sm);
+  }
+
+  .video-card:hover {
+    transform: none;
+  }
+
+  .video-card__thumbnail-wrapper {
+    border-radius: var(--radius-md);
+    width: 100%;
+  }
+
+  .video-card__info {
+    padding: 0 2px;
+  }
+
+  .video-card__title {
+    font-size: 0.9rem;
+  }
+}
+
+
+/* Ensure card with open 3-dot menu stacks above sibling cards */
+.video-card--menu-open {
+  position: relative;
+  z-index: 50;
+}

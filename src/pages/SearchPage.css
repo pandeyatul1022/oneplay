@@ -1,0 +1,296 @@
+.search-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.search-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.search-page__header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.search-filter-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.search-filter-toggle-btn:hover,
+.search-filter-toggle-btn--active {
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.search-filters-panel {
+  display: flex;
+  gap: var(--space-2xl);
+  padding: var(--space-lg);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  animation: fadeIn var(--transition-fast) ease;
+}
+
+.search-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.search-filter-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+
+.search-filter-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.search-filter-pill:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.search-filter-pill--active {
+  background-color: var(--color-text-primary);
+  color: var(--color-bg-primary);
+  font-weight: 600;
+}
+
+.search-page__header h2 {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.search-page__query {
+  color: var(--color-primary);
+}
+
+.search-page__count {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.search-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.search-result-card {
+  display: flex;
+  gap: var(--space-lg);
+  text-decoration: none;
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  transition: background-color var(--transition-fast);
+}
+
+.search-result-card:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.search-result-card__thumbnail-wrapper {
+  position: relative;
+  width: 340px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg-tertiary);
+  flex-shrink: 0;
+}
+
+.search-result-card__thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-fast);
+}
+
+.search-result-card:hover .search-result-card__thumbnail {
+  transform: scale(1.03);
+}
+
+.search-result-card__duration {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.search-result-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.search-result-card__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+.search-result-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.search-result-card__channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.search-result-card__avatar {
+  width: 24px;
+  height: 24px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.search-result-card__verified {
+  color: var(--color-primary);
+}
+
+.search-result-card__desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.search-page__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-3xl) 0;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.search-page__empty-icon {
+  color: var(--color-text-muted);
+  opacity: 0.5;
+}
+
+/* ===========================
+   Responsive: Tablet (≤1024px)
+   =========================== */
+@media (max-width: 1024px) {
+  .search-result-card__thumbnail-wrapper {
+    width: 280px;
+  }
+
+  .search-result-card__title {
+    font-size: 1rem;
+  }
+}
+
+/* ===========================
+   Responsive: Mobile (≤768px)
+   =========================== */
+@media (max-width: 768px) {
+  .search-page {
+    gap: var(--space-lg);
+  }
+
+  .search-page__header {
+    flex-wrap: wrap;
+  }
+
+  .search-page__header h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  .search-result-card {
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-xs);
+  }
+
+  .search-result-card__thumbnail-wrapper {
+    width: 100%;
+  }
+
+  .search-result-card__title {
+    font-size: 0.95rem;
+  }
+
+  .search-result-card__desc {
+    display: none;
+  }
+}
+
+/* ===========================
+   Responsive: Small Mobile (≤480px)
+   =========================== */
+@media (max-width: 480px) {
+  .search-page__header h2 {
+    font-size: var(--font-size-md);
+  }
+
+  .search-result-card__title {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===========================
+   Large Desktop (>1440px)
+   =========================== */
+@media (min-width: 1441px) {
+  .search-page {
+    max-width: 1300px;
+  }
+
+  .search-result-card__thumbnail-wrapper {
+    width: 400px;
+  }
+}
