@@ -55,35 +55,23 @@ function BottomNav() {
         <span className="bottom-nav__label">Subscriptions</span>
       </NavLink>
 
-      {isAuthenticated ? (
-        <NavLink
-          to="/studio"
-          className={({ isActive }) =>
-            `bottom-nav__link ${isActive ? 'bottom-nav__link--active' : ''}`
-          }
-        >
-          {currentUser?.avatar ? (
-            <img
-              src={currentUser.avatar}
-              alt={currentUser.name}
-              className="bottom-nav__avatar"
-            />
-          ) : (
-            <User size={22} />
-          )}
-          <span className="bottom-nav__label">You</span>
-        </NavLink>
-      ) : (
-        <button
-          type="button"
-          className="bottom-nav__link"
-          onClick={() => setIsSignInOpen(true)}
-          aria-label="Sign in"
-        >
+      <button
+        type="button"
+        className="bottom-nav__link"
+        onClick={() => setIsSignInOpen(true)}
+        aria-label="Sign in"
+      >
+        {isAuthenticated && currentUser?.avatar ? (
+          <img
+            src={currentUser.avatar}
+            alt={currentUser.name}
+            className="bottom-nav__avatar"
+          />
+        ) : (
           <User size={22} />
-          <span className="bottom-nav__label">You</span>
-        </button>
-      )}
+        )}
+        <span className="bottom-nav__label">You</span>
+      </button>
 
       <SignInModal isOpen={isSignInOpen} onClose={() => setIsSignInOpen(false)} />
     </nav>
