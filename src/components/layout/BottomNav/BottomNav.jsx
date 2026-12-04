@@ -11,7 +11,8 @@ function BottomNav() {
   const [isSignInOpen, setIsSignInOpen] = useState(false);
 
   return (
-    <nav className="bottom-nav" aria-label="Mobile Navigation">
+    <>
+      <nav className="bottom-nav" aria-label="Mobile Navigation">
       <NavLink
         to="/"
         end
@@ -72,9 +73,10 @@ function BottomNav() {
         )}
         <span className="bottom-nav__label">You</span>
       </button>
+      </nav>
 
       <SignInModal isOpen={isSignInOpen} onClose={() => setIsSignInOpen(false)} />
-    </nav>
+    </>
   );
 }
 
