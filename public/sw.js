@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oneplay-pwa-v2';
+const CACHE_NAME = 'oneplay-pwa-v3';
 const APP_SHELL = ['/', '/index.html', '/manifest.json', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
