@@ -154,7 +154,13 @@ function VoiceSearchModal({ isOpen, onClose, onSearch }) {
         setIsListening(true);
         setStatusMessage(selectedLang === 'hi-IN' ? 'सुन रहा हूँ...' : 'Listening...');
         setTranscript('');
-        startAudioVisualizer();
+        // On mobile browsers, getUserMedia steals the mic from SpeechRecognition
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (!isMobile) {
+          startAudioVisualizer();
+        } else {
+          setAudioVolume(0.45);
+        }
       };
 
       recognition.onresult = (event) => {
