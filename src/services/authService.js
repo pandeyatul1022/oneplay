@@ -216,9 +216,37 @@ const authService = {
               throw new Error(tokenResponse?.error_description || 'Google sign-in was cancelled.');
             }
 
-            const data = await apiRequest('/auth/google', {
-              accessToken: tokenResponse.access_token,
-            });
+            let data;
+            try {
+              data = await apiRequest('/auth/google', {
+                accessToken: tokenResponse.access_token,
+              });
+            } catch (apiError) {
+              if (!apiError?.message?.includes('Authentication server is unavailable')) {
+                throw apiError;
+              }
+              const profileRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
+              });
+              if (!profileRes.ok) {
+                throw new Error('Could not fetch Google profile.');
+              }
+              const profile = await profileRes.json();
+              const handleBase = (profile.email || profile.name || 'user')
+                .split('@')[0]
+                .toLowerCase()
+                .replace(/[^a-z0-9_]/g, '');
+              data = {
+                user: {
+                  id: profile.sub || `google_${Date.now()}`,
+                  name: profile.name || 'Google User',
+                  email: profile.email || '',
+                  avatar: profile.picture || '',
+                  handle: `@${handleBase || 'user'}`,
+                },
+                token: tokenResponse.access_token,
+              };
+            }
             persistSession(data.user, data.token);
             resolve(data);
           } catch (error) {
