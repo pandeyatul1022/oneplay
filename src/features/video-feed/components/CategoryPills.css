@@ -2,8 +2,9 @@
   position: sticky;
   top: var(--navbar-height);
   background-color: var(--color-bg-primary);
-  padding: var(--space-sm) 0 var(--space-md) 0;
+  padding: var(--space-lg) 0 var(--space-md) 0;
   z-index: 100;
+  margin-top: var(--space-xs);
   margin-bottom: var(--space-lg);
 }
 
