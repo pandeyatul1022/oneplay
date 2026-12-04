@@ -698,3 +698,9 @@
     max-width: 720px;
   }
 }
+
+@media (max-width: 768px) {
+  .navbar__search-clear-btn {
+    display: none !important;
+  }
+}
