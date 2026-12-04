@@ -63,3 +63,10 @@
     font-size: var(--font-size-xs);
   }
 }
+
+@media (max-width: 768px) {
+  .category-pills {
+    top: calc(var(--navbar-height) + 8px);
+    padding-top: 16px;
+  }
+}
