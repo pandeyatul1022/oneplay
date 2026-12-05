@@ -12,6 +12,7 @@ const LiveStreamPage = lazy(() => import('../pages/LiveStreamPage.jsx'));
 const TrendingPage = lazy(() => import('../pages/TrendingPage.jsx'));
 const StudioPage = lazy(() => import('../pages/StudioPage.jsx'));
 const PlaylistsPage = lazy(() => import('../pages/PlaylistsPage.jsx'));
+const YouPage = lazy(() => import('../pages/YouPage.jsx'));
 const SubscriptionsPage = lazy(() => import('../pages/SubscriptionsPage.jsx'));
 const HashtagPage = lazy(() => import('../pages/HashtagPage.jsx'));
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage.jsx'));
@@ -31,6 +32,7 @@ function AppRoutes() {
         <Route path="/liked" element={<PlaylistsPage />} />
         <Route path="/watch-later" element={<PlaylistsPage />} />
         <Route path="/studio" element={<StudioPage />} />
+        <Route path="/you" element={<YouPage />} />
         <Route path="/watch/:videoId" element={<WatchPage />} />
         <Route path="/channel/:channelId" element={<ChannelPage />} />
         <Route path="/hashtag/:tag" element={<HashtagPage />} />
