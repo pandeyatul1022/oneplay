@@ -19,6 +19,7 @@ import {
   Flag
 } from 'lucide-react';
 import { Player } from '../features/video-player/index.js';
+import { fetchYouTubeVideoById } from '../services/youtubeApi.js';
 import { CommentsSection } from '../features/comments/index.js';
 import { SaveToPlaylistModal } from '../features/playlists/index.js';
 import { WatchPageSkeleton } from '../components/common/Skeleton/index.js';
@@ -393,8 +394,29 @@ function WatchPage() {
     <div className={`watch-page animate-fadeIn ${isTheater ? 'watch-page--theater' : ''}`}>
       {/* Main Watch Column */}
       <div className="watch-main">
-        {/* Custom Video Player with Ambient, Theater, Clip looping, Chapters & Seek support */}
-        <Player
+        {currentVideo.isYouTube && currentVideo.youtubeId ? (
+          <div
+            className="player-wrapper"
+            style={{
+              position: 'relative',
+              width: '100%',
+              aspectRatio: '16 / 9',
+              backgroundColor: '#000',
+              borderRadius: '12px',
+              overflow: 'hidden',
+            }}
+          >
+            <iframe
+              src={`https://www.youtube.com/embed/${currentVideo.youtubeId}?autoplay=1&rel=0`}
+              title={currentVideo.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              style={{ width: '100%', height: '100%', border: 'none' }}
+            />
+          </div>
+        ) : (
+          /* Custom Video Player with Ambient, Theater, Clip looping, Chapters & Seek support */
+          <Player
           key={`${currentVideo.id}_${isClipMode ? 'clip' : 'full'}`}
           src={offlinePlaybackUrl || currentVideo.videoUrl}
           poster={currentVideo.thumbnail}
@@ -419,6 +441,7 @@ function WatchPage() {
           channel={currentVideo.channel}
           chapters={chapters}
         />
+        )}
 
         {/* Video Title */}
         <h1 className="watch-title">{currentVideo.title}</h1>
