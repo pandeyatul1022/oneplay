@@ -701,7 +701,8 @@
 
 @media (max-width: 768px) {
   .navbar__search-clear-btn,
-  .navbar__signin-btn {
+  .navbar__signin-btn,
+  .navbar__user-menu {
     display: none !important;
   }
 }
