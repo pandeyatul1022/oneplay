@@ -555,7 +555,7 @@
 
 .navbar__search-dropdown--mobile {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 13px);
   left: 0;
   right: 0;
   max-height: 65vh;
