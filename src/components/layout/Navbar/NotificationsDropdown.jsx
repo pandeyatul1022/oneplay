@@ -1,10 +1,12 @@
 import { CheckCheck, Bell } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../../store/AppContext.jsx';
+import { useAuth } from '../../../features/auth/index.js';
 import './NotificationsDropdown.css';
 
 function NotificationsDropdown({ isOpen, onClose }) {
   const { notifications, markAllNotificationsRead } = useApp();
+  const { isAuthenticated } = useAuth();
 
   if (!isOpen) return null;
 
@@ -14,18 +16,25 @@ function NotificationsDropdown({ isOpen, onClose }) {
       <div className="notifications-dropdown animate-fadeInUp">
         <div className="notifications-dropdown__header">
           <h3>Notifications</h3>
-          <button
-            className="notifications-mark-read-btn"
-            onClick={markAllNotificationsRead}
-            title="Mark all as read"
-          >
-            <CheckCheck size={16} />
-            <span>Mark all read</span>
-          </button>
+          {isAuthenticated && notifications.length > 0 && (
+            <button
+              className="notifications-mark-read-btn"
+              onClick={markAllNotificationsRead}
+              title="Mark all as read"
+            >
+              <CheckCheck size={16} />
+              <span>Mark all read</span>
+            </button>
+          )}
         </div>
 
         <div className="notifications-dropdown__list">
-          {notifications.length === 0 ? (
+          {!isAuthenticated ? (
+            <div className="notifications-dropdown__empty">
+              <Bell size={32} opacity={0.4} />
+              <p>Sign in to see notifications</p>
+            </div>
+          ) : notifications.length === 0 ? (
             <div className="notifications-dropdown__empty">
               <Bell size={32} opacity={0.4} />
               <p>Your notifications live here</p>
