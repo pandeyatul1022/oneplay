@@ -164,24 +164,24 @@ function Navbar() {
           isMobile ? 'navbar__search-dropdown--mobile' : ''
         }`}
       >
-        <div className="navbar__search-dropdown-header">
-          <span>{hasQuery ? 'Suggestions' : 'Recent Searches'}</span>
-          {!hasQuery && searchHistory.length > 0 && (
-            <button
-              type="button"
-              className="navbar__search-clear-all"
-              onClick={clearSearchHistory}
-            >
-              Clear all
-            </button>
-          )}
-        </div>
+        {!hasQuery && (
+          <div className="navbar__search-dropdown-header">
+            <span>Recent Searches</span>
+            {searchHistory.length > 0 && (
+              <button
+                type="button"
+                className="navbar__search-clear-all"
+                onClick={clearSearchHistory}
+              >
+                Clear all
+              </button>
+            )}
+          </div>
+        )}
 
         {suggestions.map((item, idx) => {
           const isActive = activeSuggestionIndex === idx;
           const isHistory = item.type === 'history';
-          const isChannel = item.type === 'channel';
-          const isCategory = item.type === 'category';
 
           return (
             <div
@@ -192,23 +192,9 @@ function Navbar() {
               onClick={() => handleSelectHistory(item.text)}
             >
               <div className="navbar__search-dropdown-left">
-                {isHistory && (
+                {isHistory ? (
                   <History size={16} className="navbar__search-dropdown-icon" />
-                )}
-                {isChannel &&
-                  (item.channel?.avatar ? (
-                    <img
-                      src={item.channel.avatar}
-                      alt=""
-                      className="navbar__search-dropdown-avatar"
-                    />
-                  ) : (
-                    <User size={16} className="navbar__search-dropdown-icon" />
-                  ))}
-                {isCategory && (
-                  <TrendingUp size={16} className="navbar__search-dropdown-icon" />
-                )}
-                {!isHistory && !isChannel && !isCategory && (
+                ) : (
                   <Search size={16} className="navbar__search-dropdown-icon" />
                 )}
 
@@ -227,13 +213,6 @@ function Navbar() {
                         )
                       : item.text}
                   </span>
-
-                  {isChannel && (
-                    <span className="navbar__search-type-badge">Channel</span>
-                  )}
-                  {isCategory && (
-                    <span className="navbar__search-type-badge">Topic</span>
-                  )}
                 </div>
               </div>
 
