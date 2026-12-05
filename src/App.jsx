@@ -23,7 +23,7 @@ function MainLayout() {
     isShortcutsOpen,
     openShortcutsModal,
     closeShortcutsModal,
-    isUploadModalOpen,
+    isUploadOpen,
     closeUploadModal,
     showToast,
   } = useApp();
@@ -100,7 +100,7 @@ function MainLayout() {
       <Toast />
       <KeyboardShortcutsModal />
       <UploadModal
-        isOpen={isUploadModalOpen}
+        isOpen={isUploadOpen}
         onClose={closeUploadModal}
         onUploadSuccess={() => {
           showToast('Video uploaded! Now available in your feed.', 'success');
