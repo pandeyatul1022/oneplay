@@ -61,7 +61,9 @@ function Navbar() {
   const userMenuRef = useRef(null);
   const navigate = useNavigate();
 
-  const unreadNotificationsCount = notifications.filter((n) => n.unread).length;
+  const unreadNotificationsCount = isAuthenticated
+    ? notifications.filter((n) => n.unread).length
+    : 0;
 
   // Real-Time Intelligent Search Autocomplete Predictions (instant on every keystroke)
   const suggestions = useMemo(() => {
