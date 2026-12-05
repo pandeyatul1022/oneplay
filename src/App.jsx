@@ -10,6 +10,7 @@ import QueueDrawer from './components/layout/QueueDrawer/QueueDrawer.jsx';
 import BottomNav from './components/layout/BottomNav/BottomNav.jsx';
 import Toast from './components/common/Toast/Toast.jsx';
 import KeyboardShortcutsModal from './components/common/ShortcutsModal/KeyboardShortcutsModal.jsx';
+import { UploadModal } from './features/upload/index.js';
 import ErrorBoundary from './components/common/ErrorBoundary/ErrorBoundary.jsx';
 import PWAInstallBanner from './components/common/PWAInstallBanner/PWAInstallBanner.jsx';
 import './styles/global.css';
@@ -22,6 +23,9 @@ function MainLayout() {
     isShortcutsOpen,
     openShortcutsModal,
     closeShortcutsModal,
+    isUploadModalOpen,
+    closeUploadModal,
+    showToast,
   } = useApp();
   const location = useLocation();
   const isWatchPage = location.pathname.startsWith('/watch/');
@@ -95,6 +99,14 @@ function MainLayout() {
       <PWAInstallBanner />
       <Toast />
       <KeyboardShortcutsModal />
+      <UploadModal
+        isOpen={isUploadModalOpen}
+        onClose={closeUploadModal}
+        onUploadSuccess={() => {
+          showToast('Video uploaded! Now available in your feed.', 'success');
+          closeUploadModal();
+        }}
+      />
     </div>
   );
 }
