@@ -10,7 +10,7 @@ TIMESTAMPS:
 3:30 - Implementing HLS Custom Player
 5:45 - State Management & Offline Storage
 8:00 - Summary & Next Steps #coding #react`,
-    videoUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     previewUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     downloadUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     thumbnail: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80',
@@ -92,7 +92,7 @@ TIMESTAMPS:
 0:00 - Rise of Agentic Architecture
 2:00 - Reasoning Models & Tool Calling
 4:30 - Hands-on Autonomous Coding Demos #ai #future`,
-    videoUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     previewUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
     downloadUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
     thumbnail: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=80',
