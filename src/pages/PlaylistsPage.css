@@ -511,6 +511,17 @@
 }
 
 @media (max-width: 600px) {
+  .playlists-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .playlists-header__actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
   .playlists-grid {
     grid-template-columns: 1fr;
   }
