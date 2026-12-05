@@ -53,6 +53,12 @@ function Player({
   const videoRef = useRef(null);
   const containerRef = useRef(null);
   const hlsRef = useRef(null);
+  const onTimeProgressRef = useRef(onTimeProgress);
+  const onTimeUpdateRef = useRef(onTimeUpdate);
+  const onPlayNextRef = useRef(onPlayNext);
+  onTimeProgressRef.current = onTimeProgress;
+  onTimeUpdateRef.current = onTimeUpdate;
+  onPlayNextRef.current = onPlayNext;
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -434,7 +440,7 @@ function Player({
       }
       if (countdownIntervalRef.current) clearInterval(countdownIntervalRef.current);
     };
-  }, [resolvedSrc, autoPlay, initialTime, nextVideo, onPlayNext, onTimeProgress, onTimeUpdate, clipRange, triggerFeedback]);
+  }, [resolvedSrc, autoPlay, initialTime]);
 
   const togglePlay = () => {
     if (!videoRef.current) return;
